@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gooderson Golf - Drakensberg Player Roster & Leaderboard (27 & 28 Feb 2027)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-green: #0f6b48;
+      --vibrant-emerald: #10b981;
+      --dark-navy: #102038;
+      --royal-blue: #1d4ed8;
+      --gold-accent: #f59e0b;
+      --amber-bright: #fbbf24;
+      --coral-accent: #e11d48;
+      --bg-light: #eef6f3;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #e6f4ee 0%, #f1f5f9 55%, #fef3c7 100%);
+      color: var(--text-main);
+      padding: 20px 12px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(16, 32, 56, 0.12);
+      overflow: hidden;
+      border: 1px solid #dbeafe;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0b5338 0%, #15803d 60%, #102038 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 20px 32px;
+      border-bottom: 5px solid var(--amber-bright);
+    }
+
+    .logo-box {
+      display: inline-block;
+      background: #ffffff;
+      padding: 12px 28px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      border: 2px solid var(--amber-bright);
+    }
+
+    .logo-title {
+      color: var(--primary-green);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      display: block;
+    }
+
+    .logo-sub {
+      color: #334155;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .header .subtitle {
+      font-size: 0.95rem;
+      color: #ecfdf5;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .date-badge {
+      display: inline-block;
+      border: 1px solid var(--amber-bright);
+      background: rgba(245, 158, 11, 0.24);
+      color: #fef08a;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .coordinator-badge {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(16, 32, 56, 0.45);
+      color: #ffffff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Widgets Row */
+    .widgets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 20px;
+      background: linear-gradient(90deg, #ecfdf5 0%, #eff6ff 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 600px) {
+      .widgets {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .widget-card {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid var(--vibrant-emerald);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(16, 32, 56, 0.05);
+    }
+
+    .widget-card:last-child {
+      border-top-color: var(--royal-blue);
+    }
+
+    .widget-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--dark-navy);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .countdown-main {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 10px;
+    }
+
+    .countdown-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .time-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 6px 10px;
+      min-width: 52px;
+    }
+
+    .time-box span {
+      display: block;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--dark-navy);
+    }
+
+    .time-box small {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .weather-temp {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--royal-blue);
+      margin: 6px 0;
+    }
+
+    .weather-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .btn-refresh {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      color: #1e40af;
+      cursor: pointer;
+    }
+
+    .btn-refresh:hover {
+      background: #dbeafe;
+    }
+
+    /* Leaderboard Controls */
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .table-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .controls-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-print-sheet {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f6b48 100%);
+      color: #ffffff;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-print-sheet:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-reset {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fda4af;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #fecdd3;
+    }
+
+    /* Table */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    #leaderboard-table thead {
+      background-color: var(--dark-navy);
+      color: #ffffff;
+    }
+
+    #leaderboard-table th {
+      padding: 12px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    #leaderboard-table th.num-col,
+    #leaderboard-table td.num-col {
+      text-align: center;
+      width: 44px;
+    }
+
+    #leaderboard-table th.score-col,
+    #leaderboard-table td.score-col {
+      text-align: center;
+      width: 78px;
+    }
+
+    #leaderboard-table th.day1-group {
+      background-color: #1e3a8a;
+    }
+
+    #leaderboard-table th.day2-group {
+      background-color: #1d4ed8;
+    }
+
+    #leaderboard-table th.comb-group {
+      background-color: #047857;
+    }
+
+    #leaderboard-table tbody tr {
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.15s ease;
+    }
+
+    #leaderboard-table tbody tr:hover {
+      background-color: #ecfdf5;
+    }
+
+    #leaderboard-table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    #leaderboard-table td {
+      padding: 10px 9px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    td.rank-cell {
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    tr.leader-1 td.rank-cell {
+      color: #92400e;
+      background-color: #fde047;
+    }
+
+    .score-input {
+      width: 54px;
+      padding: 5px 4px;
+      text-align: center;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--dark-navy);
+      background: #ffffff;
+    }
+
+    .score-input:focus {
+      outline: none;
+      border-color: var(--vibrant-emerald);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .score-input::-webkit-outer-spin-button,
+    .score-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .score-input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    .total-badge {
+      display: inline-block;
+      min-width: 46px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      background-color: #e2e8f0;
+      color: var(--dark-navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .total-badge.gross-badge.has-score {
+      background-color: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+
+    .total-badge.pts-badge.has-score {
+      background-color: #059669;
+      color: #ffffff;
+    }
+
+    /* Route Map Section */
+    .map-section {
+      padding: 20px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .map-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .map-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .distance-pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .btn-map-link {
+      display: inline-block;
+      background-color: var(--royal-blue);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-map-link:hover {
+      background-color: #1e40af;
+    }
+
+    .map-frame-wrapper {
+      width: 100%;
+      height: 340px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #bfdbfe;
+      background: #f1f5f9;
+    }
+
+    .map-frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Notes Footer */
+    .notes-section {
+      padding: 20px;
+      background: linear-gradient(90deg, #fffbeb 0%, #ecfdf5 100%);
+      border-top: 2px solid var(--amber-bright);
+    }
+
+    .notes-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-green);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .notes-text {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Full 18-Hole Single-Row Scorecard Section */
+    .sc-section {
+      padding: 20px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .sc-card {
+      background: #ffffff;
+      border: 2px solid #10b981;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(15, 107, 72, 0.08);
+    }
+
+    .sc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .sc-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sc-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sc-btn {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      color: var(--dark-navy);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+    }
+
+    .sc-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .sc-btn-primary {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .sc-btn-primary:hover {
+      background: #047857;
+    }
+
+    .sc-btn-print {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .sc-btn-print:hover {
+      background: #1e40af;
+    }
+
+    .sc-top-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .sc-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sc-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 14px;
+      border-radius: 6px;
+    }
+
+    .sc-meta-table,
+    .sc-18-table,
+    .sc-rating-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.68rem;
+    }
+
+    .sc-18-table {
+      min-width: 980px;
+    }
+
+    .sc-meta-table th,
+    .sc-meta-table td,
+    .sc-18-table th,
+    .sc-18-table td,
+    .sc-rating-table th,
+    .sc-rating-table td {
+      border: 1px solid #475569;
+      padding: 3px 2px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .sc-meta-table th,
+    .sc-18-table th,
+    .sc-rating-table th {
+      background: #dbeafe;
+      font-weight: 800;
+      color: var(--dark-navy);
+    }
+
+    .sc-label-left {
+      text-align: left !important;
+      font-weight: 700;
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+    }
+
+    .sc-sub-sep {
+      border-left: 2px solid #102038 !important;
+    }
+
+    .sc-input {
+      width: 100%;
+      min-width: 24px;
+      min-height: 24px;
+      border: none;
+      background: transparent;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--dark-navy);
+      padding: 1px;
+    }
+
+    .sc-input-left {
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    .sc-input:focus {
+      outline: 2px solid #059669;
+      background: #ecfdf5;
+      border-radius: 2px;
+    }
+
+    .sc-input[type="number"]::-webkit-inner-spin-button,
+    .sc-input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .sc-input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .sc-champ {
+      background: #facc15 !important;
+      color: #0f172a !important;
+      font-weight: 800;
+    }
+
+    .sc-champ-soft {
+      background: #fef08a !important;
+      color: #0f172a !important;
+      font-weight: 600;
+    }
+
+    .sc-club {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-weight: 700;
+    }
+
+    .sc-forward {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    .sc-ladies {
+      background: #e11d48 !important;
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+
+    .sc-band-row td {
+      background: #d1fae5 !important;
+      font-weight: 800;
+      color: #064e3b;
+    }
+
+    .sc-total-col {
+      background: #e0f2fe;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .sc-footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .sc-footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .sc-section {
+        padding: 12px 10px;
+      }
+      .sc-card {
+        padding: 12px 10px;
+      }
+    }
+
+    .sc-note-box {
+      border: 1px solid #059669;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      color: #065f46;
+      font-weight: 600;
+      text-align: center;
+      background: #ecfdf5;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+      }
+      .sc-actions,
+      .controls-actions,
+      .btn-refresh,
+      .btn-map-link {
+        display: none !important;
+      }
+      .sc-table-scroll {
+        overflow: visible !important;
+      }
+      .sc-18-table {
+        min-width: 100% !important;
+        font-size: 0.58rem !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    .footer-brand {
+      text-align: center;
+      padding: 14px;
+      background: linear-gradient(90deg, #102038 0%, #065f46 100%);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-box">
+      <span class="logo-title">GOODERSON</span>
+      <span class="logo-sub">LEISURE &amp; GOLF</span>
+    </div>
+    <h1>Gooderson Golf – Drakensberg</h1>
+    <div class="subtitle">Confirmed Player Sheet &amp; Leaderboard</div>
+    <div class="header-meta">
+      <div class="date-badge">27 &amp; 28 February 2027</div>
+      <div class="coordinator-badge">Co-ordinator : Herran Chellan</div>
+    </div>
+  </div>
+
+  <!-- Countdown & Weather -->
+  <div class="widgets">
+    <div class="widget-card">
+      <div class="widget-title">COUNTDOWN • 27 FEB 2027</div>
+      <div class="countdown-main" id="countdown-string">--d : --h : --m : --s</div>
+      <div class="countdown-boxes">
+        <div class="time-box"><span id="cd-days">--</span><small>DAYS</small></div>
+        <div class="time-box"><span id="cd-hrs">--</span><small>HRS</small></div>
+        <div class="time-box"><span id="cd-min">--</span><small>MIN</small></div>
+        <div class="time-box"><span id="cd-sec">--</span><small>SEC</small></div>
+      </div>
+    </div>
+
+    <div class="widget-card">
+      <div class="widget-title">DRAKENSBERG LIVE WEATHER</div>
+      <div class="weather-temp" id="weather-temp">🌦️ 12°C</div>
+      <div class="weather-desc" id="weather-desc">Slight rain showers • Wind 8 km/h</div>
+      <button class="btn-refresh" onclick="fetchWeather()">Refresh Weather</button>
+    </div>
+  </div>
+
+  <!-- Table Instructions, Print Sheet & Reset -->
+  <div class="table-controls">
+    <span class="table-hint">Enter Gross strokes and Stableford Pts for Day 1 &amp; Day 2 to calculate Combined Gross and Combined Pts.</span>
+    <div class="controls-actions">
+      <button type="button" class="btn-print-sheet" onclick="printSheet()">🖨️ Print Sheet</button>
+      <button type="button" class="btn-reset" onclick="resetScores()">Reset Scores</button>
+    </div>
+  </div>
+
+  <!-- Leaderboard Table -->
+  <div class="table-wrapper">
+    <table id="leaderboard-table">
+      <thead>
+        <tr>
+          <th class="num-col">#</th>
+          <th>Player Name</th>
+          <th class="score-col day1-group">Day 1<br><small style="font-weight:500;font-size:0.65rem;">Gross</small></th>
+          <th class="score-col day1-group">Day 1<br><small style="font-weight:500;font-size:0.65rem;">Pts</small></th>
+          <th class="score-col day2-group">Day 2<br><small style="font-weight:500;font-size:0.65rem;">Gross</small></th>
+          <th class="score-col day2-group">Day 2<br><small style="font-weight:500;font-size:0.65rem;">Pts</small></th>
+          <th class="score-col comb-group">Combined<br><small style="font-weight:500;font-size:0.65rem;">Gross</small></th>
+          <th class="score-col comb-group">Combined<br><small style="font-weight:500;font-size:0.65rem;">Pts</small></th>
+        </tr>
+      </thead>
+      <tbody id="player-tbody">
+        <!-- Populated by JavaScript -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Route Map: Durban to Gooderson Drakensberg -->
+  <div class="map-section">
+    <div class="map-header">
+      <div>
+        <div class="map-title">
+          🗺️ ROUTE: DURBAN TO GOODERSON DRAKENSBERG
+          <span class="distance-pill">~225 km • ~3 hrs</span>
+        </div>
+        <div class="map-subtitle">From Durban to Gooderson Drakensberg Gardens Golf &amp; Spa Resort</div>
+      </div>
+      <a 
+        class="btn-map-link" 
+        href="https://www.google.com/maps/dir/?api=1&origin=Durban,+South+Africa&destination=Gooderson+Drakensberg+Gardens+Golf+%26+Spa+Resort,+Underberg,+South+Africa&travelmode=driving" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        Open in Google Maps ↗
+      </a>
+    </div>
+    <div class="map-frame-wrapper">
+      <iframe 
+        title="Google Maps Route from Durban to Gooderson Drakensberg Gardens"
+        src="https://maps.google.com/maps?saddr=Durban,+South+Africa&daddr=Gooderson+Drakensberg+Gardens+Golf+%26+Spa+Resort,+Underberg,+South+Africa&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Tournament Notes -->
+  <div class="notes-section">
+    <div class="notes-title">⛳ TOURNAMENT NOTES</div>
+    <p class="notes-text">
+      The game format for both days is individual Stableford points; you will play off your playing handicap on both days. 
+      Draws for Day 1 will be done on the 27th of February before tee-off. Day 2 (28th) will be seeded according to your individual score. 
+      Enjoy the weekend and have fun.
+    </p>
+  </div>
+
+  <!-- Full 18-Hole Single-Row Scorecard Section (Placed immediately after Tournament Notes) -->
+  <section id="drakensberg-scorecard" class="sc-section">
+    <div class="sc-card">
+      <div class="sc-header">
+        <div>
+          <div class="sc-title">📋 FULL 18-HOLE SCORECARD • GOODERSON DRAKENSBERG</div>
+          <div class="sc-subtitle">All 18 holes across one card with OUT, IN, TOT, HCP, NET, and A+B / C+D / Alliance results.</div>
+        </div>
+        <div class="sc-actions">
+          <button type="button" class="sc-btn sc-btn-print" id="sc-print">🖨️ Print Sheet</button>
+          <button type="button" class="sc-btn" id="sc-toggle-mode">Mode: Stableford Pts</button>
+          <button type="button" class="sc-btn sc-btn-primary" id="sc-recalc">Recalculate</button>
+          <button type="button" class="sc-btn" id="sc-clear">Clear Card</button>
+        </div>
+      </div>
+
+      <!-- Competition, Players A-D, Date/Time/Result/Signatures -->
+      <div class="sc-top-grid">
+        <div class="sc-table-scroll" style="margin-bottom:0;">
+          <table class="sc-meta-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">COMPETITION</th>
+                <th><input type="text" class="sc-input sc-input-left" placeholder="Enter competition"></th>
+                <th style="width:18%;">H/CAP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="sc-label-left">PLAYER A</td>
+                <td><input type="text" class="sc-input sc-input-left" placeholder="Player A"></td>
+                <td><input type="number" class="sc-input player-hcp" data-player="A" min="0" max="54" placeholder="-"></td>
+              </tr>
+              <tr>
+                <td class="sc-label-left">PLAYER B</td>
+                <td><input type="text" class="sc-input sc-input-left" placeholder="Player B"></td>
+                <td><input type="number" class="sc-input player-hcp" data-player="B" min="0" max="54" placeholder="-"></td>
+              </tr>
+              <tr>
+                <td class="sc-label-left">PLAYER C</td>
+                <td><input type="text" class="sc-input sc-input-left" placeholder="Player C"></td>
+                <td><input type="number" class="sc-input player-hcp" data-player="C" min="0" max="54" placeholder="-"></td>
+              </tr>
+              <tr>
+                <td class="sc-label-left">PLAYER D</td>
+                <td><input type="text" class="sc-input sc-input-left" placeholder="Player D"></td>
+                <td><input type="number" class="sc-input player-hcp" data-player="D" min="0" max="54" placeholder="-"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sc-table-scroll" style="margin-bottom:0;">
+          <table class="sc-meta-table">
+            <tbody>
+              <tr>
+                <th style="width:18%;">DATE:</th>
+                <td><input type="text" class="sc-input" placeholder="DD/MM/27"></td>
+                <th style="width:18%;">TIME:</th>
+                <td><input type="text" class="sc-input" placeholder="07:30"></td>
+                <th style="width:22%;">RESULT</th>
+              </tr>
+              <tr>
+                <td colspan="4" style="height:36px;color:#475569;font-weight:700;letter-spacing:0.06em;">PLAYER'S SIGNATURE</td>
+                <td><input type="text" class="sc-input" placeholder="-"></td>
+              </tr>
+              <tr>
+                <td colspan="4" style="height:36px;color:#475569;font-weight:700;letter-spacing:0.06em;">MARKER'S SIGNATURE</td>
+                <td><input type="text" class="sc-input" placeholder="-"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Single 18-Hole Across Scorecard Grid -->
+      <div id="sc-full-18-container"></div>
+
+      <!-- Course Rating / Slope & Distance Footer -->
+      <div class="sc-footer-grid">
+        <div class="sc-table-scroll" style="margin-bottom:0;">
+          <table class="sc-rating-table">
+            <thead>
+              <tr>
+                <th colspan="2">COURSE RATING</th>
+                <th colspan="2">MEN</th>
+                <th colspan="2">LADIES</th>
+                <th colspan="2">SLOPE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="2" class="sc-label-left">CHAMP / CLUB / FWD / LADIES</td>
+                <td class="sc-champ">70.7</td>
+                <td class="sc-club">69.5</td>
+                <td class="sc-champ-soft">77.1</td>
+                <td class="sc-club">75.6</td>
+                <td class="sc-champ">129</td>
+                <td class="sc-club">127</td>
+              </tr>
+              <tr>
+                <td colspan="2" class="sc-label-left">SECONDARY / LADIES</td>
+                <td class="sc-forward">67.9</td>
+                <td class="sc-ladies">65.1</td>
+                <td class="sc-forward">73.4</td>
+                <td class="sc-ladies">70.2</td>
+                <td class="sc-forward">119</td>
+                <td class="sc-ladies">147 / 144 / 140 / 126</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sc-note-box">
+          Tee and card distances are measured in metres to the centre of the green.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-brand">
+    Gooderson Drakensberg Gardens Golf &amp; Spa Resort
+  </div>
+</div>
+
+<script>
+  function printSheet() {
+    window.print();
+  }
+
+  const initialPlayers = [
+    { id: 1, name: "Herran Chellan", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 2, name: "Cyril Harker", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 3, name: "Dan Govender", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 4, name: "Deo Shadow", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 5, name: "DG Govender", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 6, name: "Jason Govender", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 7, name: "Jerushen S", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 8, name: "Malcomn S", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 9, name: "Mervin Naidoo", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 10, name: "Roy Sewpersadh", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 11, name: "Sagren Latchiah", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 12, name: "Selvan Govender", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 13, name: "Vivian Pillay", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 14, name: "Basil Naidoo", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 15, name: "Rushalin Govender", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" },
+    { id: 16, name: "Prashant K", d1Gross: "", d1Pts: "", d2Gross: "", d2Pts: "" }
+  ];
+
+  const STORAGE_KEY = "gooderson_drakensberg_2027_scores_v3";
+  let players = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(initialPlayers));
+
+  function getCombinedPts(player) {
+    const p1 = player.d1Pts !== "" ? parseInt(player.d1Pts, 10) || 0 : 0;
+    const p2 = player.d2Pts !== "" ? parseInt(player.d2Pts, 10) || 0 : 0;
+    return p1 + p2;
+  }
+
+  function getCombinedGross(player) {
+    const g1 = player.d1Gross !== "" ? parseInt(player.d1Gross, 10) || 0 : 0;
+    const g2 = player.d2Gross !== "" ? parseInt(player.d2Gross, 10) || 0 : 0;
+    return g1 + g2;
+  }
+
+  function hasAnyPts(player) {
+    return player.d1Pts !== "" || player.d2Pts !== "";
+  }
+
+  function hasAnyGross(player) {
+    return player.d1Gross !== "" || player.d2Gross !== "";
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById("player-tbody");
+    tbody.innerHTML = "";
+
+    const sortedPlayers = [...players].sort((a, b) => {
+      const aHas = hasAnyPts(a);
+      const bHas = hasAnyPts(b);
+      if (aHas && !bHas) return -1;
+      if (!aHas && bHas) return 1;
+      if (!aHas && !bHas) return a.id - b.id;
+
+      const ptsDiff = getCombinedPts(b) - getCombinedPts(a);
+      if (ptsDiff !== 0) return ptsDiff;
+
+      const d2PtsDiff = (parseInt(b.d2Pts, 10) || 0) - (parseInt(a.d2Pts, 10) || 0);
+      if (d2PtsDiff !== 0) return d2PtsDiff;
+
+      return a.id - b.id;
+    });
+
+    sortedPlayers.forEach((player, index) => {
+      const combinedPts = getCombinedPts(player);
+      const combinedGross = getCombinedGross(player);
+      const scoredPts = hasAnyPts(player);
+      const scoredGross = hasAnyGross(player);
+
+      const tr = document.createElement("tr");
+      if (scoredPts && index === 0 && combinedPts > 0) {
+        tr.classList.add("leader-1");
+      }
+
+      tr.innerHTML = `
+        <td class="num-col rank-cell">${index + 1}</td>
+        <td><strong>${player.name}</strong></td>
+        <td class="score-col">
+          <input 
+            type="number" 
+            min="0" 
+            max="160" 
+            class="score-input" 
+            placeholder="-"
+            value="${player.d1Gross}" 
+            onchange="updateField(${player.id}, 'd1Gross', this.value)"
+          />
+        </td>
+        <td class="score-col">
+          <input 
+            type="number" 
+            min="0" 
+            max="72" 
+            class="score-input" 
+            placeholder="-"
+            value="${player.d1Pts}" 
+            onchange="updateField(${player.id}, 'd1Pts', this.value)"
+          />
+        </td>
+        <td class="score-col">
+          <input 
+            type="number" 
+            min="0" 
+            max="160" 
+            class="score-input" 
+            placeholder="-"
+            value="${player.d2Gross}" 
+            onchange="updateField(${player.id}, 'd2Gross', this.value)"
+          />
+        </td>
+        <td class="score-col">
+          <input 
+            type="number" 
+            min="0" 
+            max="72" 
+            class="score-input" 
+            placeholder="-"
+            value="${player.d2Pts}" 
+            onchange="updateField(${player.id}, 'd2Pts', this.value)"
+          />
+        </td>
+        <td class="score-col">
+          <span class="total-badge gross-badge ${scoredGross ? 'has-score' : ''}">
+            ${scoredGross ? combinedGross : '-'}
+          </span>
+        </td>
+        <td class="score-col">
+          <span class="total-badge pts-badge ${scoredPts ? 'has-score' : ''}">
+            ${scoredPts ? combinedPts : '-'}
+          </span>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updateField(playerId, field, value) {
+    const player = players.find(p => p.id === playerId);
+    if (!player) return;
+
+    player[field] = value.trim() === "" ? "" : Math.max(0, parseInt(value, 10) || 0);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+    renderTable();
+  }
+
+  function resetScores() {
+    if (confirm("Clear all Day 1 and Day 2 Gross and Pts entries and restore original roster order?")) {
+      players = JSON.parse(JSON.stringify(initialPlayers));
+      localStorage.removeItem(STORAGE_KEY);
+      renderTable();
+    }
+  }
+
+  // Countdown Timer to 27 Feb 2027 07:00 SAST
+  function updateCountdown() {
+    const targetDate = new Date("2027-02-27T07:00:00+02:00").getTime();
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown-string").textContent = "TOURNAMENT LIVE";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hrs = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const min = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const sec = Math.floor((diff % (1000 * 60)) / 1000);
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    document.getElementById("countdown-string").textContent = `${days}d : ${pad(hrs)}h : ${pad(min)}m : ${pad(sec)}s`;
+    document.getElementById("cd-days").textContent = days;
+    document.getElementById("cd-hrs").textContent = pad(hrs);
+    document.getElementById("cd-min").textContent = pad(min);
+    document.getElementById("cd-sec").textContent = pad(sec);
+  }
+
+  // Live Weather Fetch (Drakensberg Gardens coordinates: -29.754, 29.242)
+  async function fetchWeather() {
+    const tempEl = document.getElementById("weather-temp");
+    const descEl = document.getElementById("weather-desc");
+    descEl.textContent = "Updating weather...";
+
+    try {
+      const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=-29.754&longitude=29.242&current_weather=true");
+      const data = await res.json();
+      const cw = data.current_weather;
+      const temp = Math.round(cw.temperature);
+      const wind = Math.round(cw.windspeed);
+
+      const codeMap = {
+        0: ["☀️", "Clear sky"],
+        1: ["🌤️", "Mainly clear"],
+        2: ["⛅", "Partly cloudy"],
+        3: ["☁️", "Overcast"],
+        45: ["🌫️", "Fog"],
+        51: ["🌦️", "Light drizzle"],
+        61: ["🌧️", "Slight rain"],
+        63: ["🌧️", "Moderate rain"],
+        80: ["🌦️", "Slight rain showers"],
+        95: ["⛈️", "Thunderstorm"]
+      };
+
+      const [icon, label] = codeMap[cw.weathercode] || ["🌤️", "Fair conditions"];
+      tempEl.textContent = `${icon} ${temp}°C`;
+      descEl.textContent = `${label} • Wind ${wind} km/h`;
+    } catch (e) {
+      descEl.textContent = "Unable to refresh • Offline mode";
+    }
+  }
+
+  // Full 18-Hole Single-Row Scorecard Logic
+  (function () {
+    const HOLES_FRONT = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const HOLES_BACK = [10, 11, 12, 13, 14, 15, 16, 17, 18];
+
+    const COURSE = {
+      1:  { par: 4, siMen: 3,  siLadies: 5,  champ: 392, club: 369, fwd: 351, ladies: 325 },
+      2:  { par: 4, siMen: 9,  siLadies: 7,  champ: 336, club: 336, fwd: 283, ladies: 283 },
+      3:  { par: 3, siMen: 15, siLadies: 15, champ: 166, club: 153, fwd: 121, ladies: 101 },
+      4:  { par: 5, siMen: 7,  siLadies: 3,  champ: 497, club: 470, fwd: 432, ladies: 432 },
+      5:  { par: 4, siMen: 17, siLadies: 13, champ: 275, club: 275, fwd: 275, ladies: 236 },
+      6:  { par: 4, siMen: 5,  siLadies: 11, champ: 424, club: 398, fwd: 359, ladies: 299 },
+      7:  { par: 4, siMen: 11, siLadies: 9,  champ: 420, club: 420, fwd: 370, ladies: 341 },
+      8:  { par: 4, siMen: 1,  siLadies: 1,  champ: 310, club: 310, fwd: 298, ladies: 228 },
+      9:  { par: 4, siMen: 13, siLadies: 17, champ: 284, club: 269, fwd: 269, ladies: 269 },
+      10: { par: 4, siMen: 4,  siLadies: 2,  champ: 369, club: 369, fwd: 345, ladies: 345 },
+      11: { par: 3, siMen: 18, siLadies: 16, champ: 166, club: 159, fwd: 159, ladies: 159 },
+      12: { par: 5, siMen: 6,  siLadies: 12, champ: 530, club: 490, fwd: 449, ladies: 419 },
+      13: { par: 3, siMen: 14, siLadies: 18, champ: 188, club: 158, fwd: 159, ladies: 158 },
+      14: { par: 4, siMen: 16, siLadies: 8,  champ: 284, club: 275, fwd: 275, ladies: 266 },
+      15: { par: 5, siMen: 2,  siLadies: 4,  champ: 430, club: 430, fwd: 388, ladies: 319 },
+      16: { par: 5, siMen: 8,  siLadies: 6,  champ: 446, club: 446, fwd: 446, ladies: 365 },
+      17: { par: 3, siMen: 12, siLadies: 10, champ: 184, club: 184, fwd: 151, ladies: 151 },
+      18: { par: 4, siMen: 10, siLadies: 14, champ: 357, club: 319, fwd: 316, ladies: 264 }
+    };
+
+    const PLAYERS = ["A", "B", "C", "D"];
+    let mode = "stableford";
+
+    function sumHoles(holes, key) {
+      return holes.reduce((acc, h) => acc + COURSE[h][key], 0);
+    }
+
+    function renderNineCells(holes, key, extraClass = "") {
+      return holes.map(h => `<td class="${extraClass}">${COURSE[h][key]}</td>`).join("");
+    }
+
+    function buildFull18Card() {
+      const outPar = sumHoles(HOLES_FRONT, "par");
+      const inPar = sumHoles(HOLES_BACK, "par");
+      const totPar = outPar + inPar;
+
+      const outChamp = sumHoles(HOLES_FRONT, "champ");
+      const inChamp = sumHoles(HOLES_BACK, "champ");
+      const totChamp = outChamp + inChamp;
+
+      const outClub = sumHoles(HOLES_FRONT, "club");
+      const inClub = sumHoles(HOLES_BACK, "club");
+      const totClub = outClub + inClub;
+
+      const outFwd = sumHoles(HOLES_FRONT, "fwd");
+      const inFwd = sumHoles(HOLES_BACK, "fwd");
+      const totFwd = outFwd + inFwd;
+
+      const outLadies = sumHoles(HOLES_FRONT, "ladies");
+      const inLadies = sumHoles(HOLES_BACK, "ladies");
+      const totLadies = outLadies + inLadies;
+
+      let html = `<div class="sc-table-scroll" style="margin-bottom:12px;"><table class="sc-18-table"><thead><tr>`;
+      html += `<th colspan="2" class="sc-label-left">HOLE</th>`;
+      HOLES_FRONT.forEach(h => { html += `<th>${h}</th>`; });
+      html += `<th class="sc-sub-sep">OUT</th>`;
+      HOLES_BACK.forEach(h => { html += `<th class="${h === 10 ? "sc-sub-sep" : ""}">${h}</th>`; });
+      html += `<th class="sc-sub-sep">IN</th><th>TOT</th><th>HCP</th><th>NET</th></tr></thead><tbody>`;
+
+      // PAR
+      html += `<tr><td colspan="2" class="sc-label-left">PAR</td>`;
+      html += renderNineCells(HOLES_FRONT, "par");
+      html += `<td class="sc-total-col sc-sub-sep">${outPar}</td>`;
+      html += HOLES_BACK.map(h => `<td class="${h === 10 ? "sc-sub-sep" : ""}">${COURSE[h].par}</td>`).join("");
+      html += `<td class="sc-total-col sc-sub-sep">${inPar}</td><td class="sc-total-col">${totPar}</td><td>-</td><td>-</td></tr>`;
+
+      // STROKE (Men)
+      html += `<tr><td colspan="2" class="sc-label-left">STROKE</td>`;
+      html += renderNineCells(HOLES_FRONT, "siMen");
+      html += `<td class="sc-sub-sep">-</td>`;
+      html += HOLES_BACK.map(h => `<td class="${h === 10 ? "sc-sub-sep" : ""}">${COURSE[h].siMen}</td>`).join("");
+      html += `<td class="sc-sub-sep">-</td><td>-</td><td>-</td><td>-</td></tr>`;
+
+      // CHAMPIONSHIP
+      html += `<tr><td colspan="2" class="sc-label-left sc-champ">CHAMPIONSHIP</td>`;
+      html += renderNineCells(HOLES_FRONT, "champ", "sc-champ-soft");
+      html += `<td class="sc-champ-soft sc-sub-sep"><strong>${outChamp}</strong></td>`;
+      html += HOLES_BACK.map(h => `<td class="sc-champ-soft ${h === 10 ? "sc-sub-sep" : ""}">${COURSE[h].champ}</td>`).join("");
+      html += `<td class="sc-champ-soft sc-sub-sep"><strong>${inChamp}</strong></td><td class="sc-champ-soft"><strong>${totChamp}</strong></td><td>-</td><td>-</td></tr>`;
+
+      // CLUB
+      html += `<tr><td colspan="2" class="sc-label-left sc-club">CLUB</td>`;
+      html += renderNineCells(HOLES_FRONT, "club", "sc-club");
+      html += `<td class="sc-total-col sc-sub-sep">${outClub}</td>`;
+      html += HOLES_BACK.map(h => `<td class="sc-club ${h === 10 ? "sc-sub-sep" : ""}">${COURSE[h].club}</td>`).join("");
+      html += `<td class="sc-total-col sc-sub-sep">${inClub}</td><td class="sc-total-col">${totClub}</td><td>-</td><td>-</td></tr>`;
+
+      // FORWARD
+      html += `<tr><td colspan="2" class="sc-label-left sc-forward">FORWARD</td>`;
+      html += renderNineCells(HOLES_FRONT, "fwd", "sc-forward");
+      html += `<td class="sc-forward sc-sub-sep">${outFwd}</td>`;
+      html += HOLES_BACK.map(h => `<td class="sc-forward ${h === 10 ? "sc-sub-sep" : ""}">${COURSE[h].fwd}</td>`).join("");
+      html += `<td class="sc-forward sc-sub-sep">${inFwd}</td><td class="sc-forward">${totFwd}</td><td>-</td><td>-</td></tr>`;
+
+      // Players A-D
+      PLAYERS.forEach(p => {
+        html += `<tr><td rowspan="2" style="font-weight:800;">${p}</td><td class="sc-label-left">SCORE</td>`;
+        HOLES_FRONT.forEach(h => {
+          html += `<td><input type="number" inputmode="numeric" min="1" max="15" class="sc-input hole-score" data-player="${p}" data-hole="${h}" placeholder="-"></td>`;
+        });
+        html += `<td class="sc-total-col sc-sub-sep nine-gross" data-player="${p}" data-nine="front">-</td>`;
+        HOLES_BACK.forEach(h => {
+          html += `<td class="${h === 10 ? "sc-sub-sep" : ""}"><input type="number" inputmode="numeric" min="1" max="15" class="sc-input hole-score" data-player="${p}" data-hole="${h}" placeholder="-"></td>`;
+        });
+        html += `<td class="sc-total-col sc-sub-sep nine-gross" data-player="${p}" data-nine="back">-</td>`;
+        html += `<td class="sc-total-col tot-gross" data-player="${p}">-</td>`;
+        html += `<td class="tot-hcp" data-player="${p}">-</td>`;
+        html += `<td class="sc-total-col tot-net" data-player="${p}">-</td></tr>`;
+
+        html += `<tr><td class="sc-label-left">RESULT</td>`;
+        HOLES_FRONT.forEach(h => {
+          html += `<td class="hole-res" data-player="${p}" data-hole="${h}">-</td>`;
+        });
+        html += `<td class="sc-total-col sc-sub-sep nine-res" data-player="${p}" data-nine="front">-</td>`;
+        HOLES_BACK.forEach(h => {
+          html += `<td class="hole-res ${h === 10 ? "sc-sub-sep" : ""}" data-player="${p}" data-hole="${h}">-</td>`;
+        });
+        html += `<td class="sc-total-col sc-sub-sep nine-res" data-player="${p}" data-nine="back">-</td>`;
+        html += `<td class="sc-total-col tot-res" data-player="${p}">-</td>`;
+        html += `<td>-</td><td>-</td></tr>`;
+      });
+
+      // A+B RESULT
+      html += `<tr class="sc-band-row"><td colspan="2" class="sc-label-left">A+B RESULT</td>`;
+      HOLES_FRONT.forEach(h => { html += `<td class="ab-hole" data-hole="${h}">-</td>`; });
+      html += `<td class="sc-sub-sep ab-nine" data-nine="front">-</td>`;
+      HOLES_BACK.forEach(h => { html += `<td class="ab-hole ${h === 10 ? "sc-sub-sep" : ""}" data-hole="${h}">-</td>`; });
+      html += `<td class="sc-sub-sep ab-nine" data-nine="back">-</td><td class="ab-tot">-</td><td>-</td><td>-</td></tr>`;
+
+      // C+D RESULT
+      html += `<tr class="sc-band-row"><td colspan="2" class="sc-label-left">C+D RESULT</td>`;
+      HOLES_FRONT.forEach(h => { html += `<td class="cd-hole" data-hole="${h}">-</td>`; });
+      html += `<td class="sc-sub-sep cd-nine" data-nine="front">-</td>`;
+      HOLES_BACK.forEach(h => { html += `<td class="cd-hole ${h === 10 ? "sc-sub-sep" : ""}" data-hole="${h}">-</td>`; });
+      html += `<td class="sc-sub-sep cd-nine" data-nine="back">-</td><td class="cd-tot">-</td><td>-</td><td>-</td></tr>`;
+
+      // ALLIANCE
+      html += `<tr><td colspan="2" class="sc-label-left">ALLIANCE</td>`;
+      HOLES_FRONT.forEach(h => { html += `<td class="all-hole" data-hole="${h}">-</td>`; });
+      html += `<td class="sc-total-col sc-sub-sep all-nine" data-nine="front">-</td>`;
+      HOLES_BACK.forEach(h => { html += `<td class="all-hole ${h === 10 ? "sc-sub-sep" : ""}" data-hole="${h}">-</td>`; });
+      html += `<td class="sc-total-col sc-sub-sep all-nine" data-nine="back">-</td><td class="sc-total-col all-tot">-</td><td>-</td><td>-</td></tr>`;
+
+      // STROKE (Ladies) & LADIES tees
+      html += `<tr><td colspan="2" class="sc-label-left">STROKE</td>`;
+      html += renderNineCells(HOLES_FRONT, "siLadies");
+      html += `<td class="sc-sub-sep">-</td>`;
+      html += HOLES_BACK.map(h => `<td class="${h === 10 ? "sc-sub-sep" : ""}">${COURSE[h].siLadies}</td>`).join("");
+      html += `<td class="sc-sub-sep">-</td><td>-</td><td>-</td><td>-</td></tr>`;
+
+      html += `<tr><td colspan="2" class="sc-label-left sc-ladies">LADIES</td>`;
+      html += renderNineCells(HOLES_FRONT, "ladies", "sc-ladies");
+      html += `<td class="sc-ladies sc-sub-sep">${outLadies}</td>`;
+      html += HOLES_BACK.map(h => `<td class="sc-ladies ${h === 10 ? "sc-sub-sep" : ""}">${COURSE[h].ladies}</td>`).join("");
+      html += `<td class="sc-ladies sc-sub-sep">${inLadies}</td><td class="sc-ladies">${totLadies}</td><td>-</td><td>-</td></tr>`;
+
+      html += `</tbody></table></div>`;
+      return html;
+    }
+
+    function strokesReceived(hcp, si) {
+      if (!Number.isFinite(hcp) || hcp <= 0) return 0;
+      const base = Math.floor(hcp / 18);
+      const rem = hcp % 18;
+      return base + (si <= rem ? 1 : 0);
+    }
+
+    function stablefordPoints(gross, par, received) {
+      if (!Number.isFinite(gross) || gross <= 0) return null;
+      const net = gross - received;
+      return Math.max(0, par + 2 - net);
+    }
+
+    function recalculate() {
+      const hcps = {};
+      PLAYERS.forEach(p => {
+        const el = document.querySelector(`.player-hcp[data-player="${p}"]`);
+        const val = parseFloat(el?.value);
+        hcps[p] = Number.isFinite(val) ? val : 0;
+        document.querySelectorAll(`.tot-hcp[data-player="${p}"]`).forEach(c => {
+          c.textContent = hcps[p] || "-";
+        });
+      });
+
+      for (let h = 1; h <= 18; h++) {
+        const par = COURSE[h].par;
+        const si = COURSE[h].siMen;
+        const holePts = {};
+
+        PLAYERS.forEach(p => {
+          const input = document.querySelector(`.hole-score[data-player="${p}"][data-hole="${h}"]`);
+          const cell = document.querySelector(`.hole-res[data-player="${p}"][data-hole="${h}"]`);
+          const gross = parseInt(input?.value, 10);
+
+          if (!Number.isFinite(gross) || gross <= 0) {
+            holePts[p] = null;
+            if (cell) cell.textContent = "-";
+            return;
+          }
+
+          const rec = strokesReceived(hcps[p], si);
+          const pts = stablefordPoints(gross, par, rec);
+          holePts[p] = pts;
+
+          if (cell) {
+            cell.textContent = mode === "stableford" ? pts : (gross - rec);
+          }
+        });
+
+        const abCell = document.querySelector(`.ab-hole[data-hole="${h}"]`);
+        if (abCell) {
+          const vals = [holePts.A, holePts.B].filter(v => v !== null);
+          abCell.textContent = vals.length ? Math.max(...vals) : "-";
+        }
+
+        const cdCell = document.querySelector(`.cd-hole[data-hole="${h}"]`);
+        if (cdCell) {
+          const vals = [holePts.C, holePts.D].filter(v => v !== null);
+          cdCell.textContent = vals.length ? Math.max(...vals) : "-";
+        }
+
+        const allCell = document.querySelector(`.all-hole[data-hole="${h}"]`);
+        if (allCell) {
+          const allVals = PLAYERS.map(p => holePts[p]).filter(v => v !== null);
+          if (allVals.length >= 2) {
+            const sorted = [...allVals].sort((a, b) => b - a);
+            allCell.textContent = sorted[0] + sorted[1];
+          } else {
+            allCell.textContent = "-";
+          }
+        }
+      }
+
+      PLAYERS.forEach(p => {
+        let frontGross = 0, backGross = 0, hasFront = false, hasBack = false;
+        let frontPts = 0, backPts = 0;
+
+        HOLES_FRONT.forEach(h => {
+          const g = parseInt(document.querySelector(`.hole-score[data-player="${p}"][data-hole="${h}"]`)?.value, 10);
+          if (Number.isFinite(g) && g > 0) {
+            frontGross += g;
+            hasFront = true;
+            frontPts += stablefordPoints(g, COURSE[h].par, strokesReceived(hcps[p], COURSE[h].siMen));
+          }
+        });
+
+        HOLES_BACK.forEach(h => {
+          const g = parseInt(document.querySelector(`.hole-score[data-player="${p}"][data-hole="${h}"]`)?.value, 10);
+          if (Number.isFinite(g) && g > 0) {
+            backGross += g;
+            hasBack = true;
+            backPts += stablefordPoints(g, COURSE[h].par, strokesReceived(hcps[p], COURSE[h].siMen));
+          }
+        });
+
+        const fGrossEl = document.querySelector(`.nine-gross[data-player="${p}"][data-nine="front"]`);
+        const bGrossEl = document.querySelector(`.nine-gross[data-player="${p}"][data-nine="back"]`);
+        const fResEl = document.querySelector(`.nine-res[data-player="${p}"][data-nine="front"]`);
+        const bResEl = document.querySelector(`.nine-res[data-player="${p}"][data-nine="back"]`);
+        const totGrossEl = document.querySelector(`.tot-gross[data-player="${p}"]`);
+        const totNetEl = document.querySelector(`.tot-net[data-player="${p}"]`);
+        const totResEl = document.querySelector(`.tot-res[data-player="${p}"]`);
+
+        if (fGrossEl) fGrossEl.textContent = hasFront ? frontGross : "-";
+        if (bGrossEl) bGrossEl.textContent = hasBack ? backGross : "-";
+
+        const totalGross = (hasFront ? frontGross : 0) + (hasBack ? backGross : 0);
+        const hasAny = hasFront || hasBack;
+
+        if (totGrossEl) totGrossEl.textContent = hasAny ? totalGross : "-";
+        if (totNetEl) totNetEl.textContent = hasAny ? (totalGross - hcps[p]) : "-";
+
+        if (fResEl) {
+          fResEl.textContent = hasFront
+            ? (mode === "stableford" ? frontPts : (frontGross - Math.round(hcps[p] / 2)))
+            : "-";
+        }
+        if (bResEl) {
+          bResEl.textContent = hasBack
+            ? (mode === "stableford" ? backPts : (backGross - Math.round(hcps[p] / 2)))
+            : "-";
+        }
+        if (totResEl) {
+          totResEl.textContent = hasAny ? (frontPts + backPts) : "-";
+        }
+      });
+
+      const sumCells = (selector, holes) => holes.reduce((acc, h) => {
+        const v = parseFloat(document.querySelector(`${selector}[data-hole="${h}"]`)?.textContent);
+        return acc + (Number.isFinite(v) ? v : 0);
+      }, 0);
+
+      const abFront = sumCells(".ab-hole", HOLES_FRONT);
+      const abBack = sumCells(".ab-hole", HOLES_BACK);
+      document.querySelectorAll('.ab-nine[data-nine="front"]').forEach(el => el.textContent = abFront || "-");
+      document.querySelectorAll('.ab-nine[data-nine="back"]').forEach(el => el.textContent = abBack || "-");
+      document.querySelectorAll(".ab-tot").forEach(el => el.textContent = (abFront + abBack) || "-");
+
+      const cdFront = sumCells(".cd-hole", HOLES_FRONT);
+      const cdBack = sumCells(".cd-hole", HOLES_BACK);
+      document.querySelectorAll('.cd-nine[data-nine="front"]').forEach(el => el.textContent = cdFront || "-");
+      document.querySelectorAll('.cd-nine[data-nine="back"]').forEach(el => el.textContent = cdBack || "-");
+      document.querySelectorAll(".cd-tot").forEach(el => el.textContent = (cdFront + cdBack) || "-");
+
+      const allFront = sumCells(".all-hole", HOLES_FRONT);
+      const allBack = sumCells(".all-hole", HOLES_BACK);
+      document.querySelectorAll('.all-nine[data-nine="front"]').forEach(el => el.textContent = allFront || "-");
+      document.querySelectorAll('.all-nine[data-nine="back"]').forEach(el => el.textContent = allBack || "-");
+      document.querySelectorAll(".all-tot").forEach(el => el.textContent = (allFront + allBack) || "-");
+    }
+
+    document.getElementById("sc-full-18-container").innerHTML = buildFull18Card();
+
+    document.getElementById("sc-print").addEventListener("click", printSheet);
+
+    document.getElementById("sc-recalc").addEventListener("click", recalculate);
+
+    document.getElementById("sc-toggle-mode").addEventListener("click", function () {
+      mode = mode === "stableford" ? "gross" : "stableford";
+      this.textContent = mode === "stableford" ? "Mode: Stableford Pts" : "Mode: Net vs Par";
+      recalculate();
+    });
+
+    document.getElementById("sc-clear").addEventListener("click", function () {
+      document.querySelectorAll(".hole-score").forEach(input => { input.value = ""; });
+      recalculate();
+    });
+
+    document.getElementById("drakensberg-scorecard").addEventListener("input", function (e) {
+      if (e.target.matches(".hole-score, .player-hcp")) {
+        recalculate();
+      }
+    });
+
+    recalculate();
+  })();
+
+  // Initialize
+  renderTable();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
